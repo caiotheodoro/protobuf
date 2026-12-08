@@ -1043,6 +1043,20 @@ class JsonFormatTest(JsonFormatBase):
     json_format.Parse(text, message)
     text = '{"enumValue": 1}'
     json_format.Parse(text, message)
+    message = json_format_proto3_pb2.TestMessage()
+    text = '{"enumValue": 1.0}'
+    json_format.Parse(text, message)
+    self.assertEqual(message.enum_value, json_format_proto3_pb2.BAR)
+    self.CheckError(
+        '{"enumValue": 1.5}',
+        'Failed to parse enumValue field: Couldn\'t parse integer: 1.5 '
+        'at TestMessage.enumValue.',
+    )
+    self.CheckError(
+        '{"enumValue": -0.5}',
+        'Failed to parse enumValue field: Couldn\'t parse integer: -0.5 '
+        'at TestMessage.enumValue.',
+    )
     self.CheckError(
         '{"enumValue": "baz"}',
         'Failed to parse enumValue field: Invalid enum value baz '

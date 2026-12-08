@@ -1154,7 +1154,10 @@ def _ConvertScalarFieldValue(
       # If not, try parsing it as an integer.
       if enum_value is None:
         try:
-          number = int(value)
+          if isinstance(value, _INT_OR_FLOAT):
+            number = _ConvertInteger(value)
+          else:
+            number = int(value)
           enum_value = field.enum_type.values_by_number.get(number, None)
         except ValueError as e:
           # Since parsing to integer failed and lookup in values_by_name didn't
